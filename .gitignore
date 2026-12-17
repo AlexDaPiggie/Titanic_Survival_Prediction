@@ -1,5 +1,14 @@
 .venv
-calculate_accuracy.py
-train.csv
-test.csv
-catboost_info
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+catboost_info/
+tmp
+
+# Kaggle data: download with `titanic cv` (auto) or the Kaggle CLI
+data/raw/
+
+# Generated outputs
+reports/oof_predictions.csv
+submissions/

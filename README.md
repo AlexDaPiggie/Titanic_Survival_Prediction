@@ -1,186 +1,107 @@
-# Titanic Competition
+# Titanic - v2
 
-## Overview 
-This is my solution for the Kaggle Competition: [Titanic - Machine Learning From Disaster](https://www.kaggle.com/competitions/titanic). The goal of the competition is to build a Machine Learning model that predicts  whether a passenger survived the Titanic disaster based on their passenger information. 
+A fresh rebuild of my [Kaggle Titanic](https://www.kaggle.com/competitions/titanic) solution.
+v1 (82.5% LB, top 2.3%) lives in [`legacy/`](legacy/) for reference.
 
-## Performance 
-* Rank: 260/12.885 - top 2.3%
-* Leaderboard Accuracy: 82.535%
-* Please upvote this [Kaggle Notebook](https://www.kaggle.com/code/hoaiphongnguyen/how-to-get-82-5-in-titanic-leaderboard) if you find helpful - this helps other Kaggler to find it more easily!
+## What changed from v1
 
-## Project Structure 
-``` text
-|-- Titanic_notebook.ipynb: main file 
-|
-|-- *.pkl files: Saving trained models
-|
-|   |--ExtraTreesClassifier.pkl
-|   |--GradientBoostingClassifier.pkl
-|   |--LogisticRegression.pkl
-|   |-- ...
-|   |-- XGBClassifier.pkl
-|
-|-- *.csv files: saving models' predictions for submission.
-|
-|   |-- lr_tuned.csv
-|   |-- forest_tuned.csv
-|   |-- ...
-|   |-- xg_tuned.csv
+| | v1 | v2 |
+|---|---|---|
+| Code | one big notebook | `src/titanic` package + 3 thin notebooks + CLI + tests |
+| Key feature | family/ticket survival rate computed on all train rows before CV (labels leaked into validation) | women-child-group (WCG) survival of the *other* group members, refit inside every fold |
+| Groups | surname, or ticket | surname + class + ticket + port + fare, then lone ticket-mates merged in (nannies, friends) |
+| Fare | per ticket, binned | per person (`Fare / ticket_size`), log |
+| Age | median by sex x class, filled before split | median by title x class, learned per fold, plus `age_missing` |
+| Encoding | LabelEncoder / scaler fit separately on train and test (codes could mismatch) | one `ColumnTransformer` fit on train only |
+| Validation | 10-fold CV + gap to a hold-out, multi-objective | 5-fold x 3 repeats, single honest objective (log loss) |
+| Baselines | none | gender rule and WCG rule, so every model has a bar to beat |
+| Leak check | none | test: shuffled labels must score at chance |
+
+## Layout
+
+```text
+src/titanic/
+  config.py     paths, seed
+  data.py       load / download Kaggle data
+  features.py   target-free features on train+test (title, groups, fare_pp, deck, ...)
+  encoders.py   AgeImputer, GroupSurvivalEncoder, preprocessor, feature sets
+  models.py     model registry: rules, linear, SVM, KNN, trees, boosting, stacking
+  evaluate.py   repeated CV with out-of-fold predictions, leaderboard
+  tune.py       Optuna search per model -> reports/params/<model>.json
+  plots.py      shared chart style
+  cli.py        `titanic cv | tune | submit`
+notebooks/
+  01_eda.ipynb          who survived, travel groups, the WCG pattern
+  02_features.ipynb     features, group encoding, leakage check, importance
+  03_modeling.ipynb     leaderboard, model agreement, rule vs model, blends
+tests/                  pytest
+legacy/                 v1 notebook, models and submissions
 ```
 
-## NOTICE
-**pip install -r requirements.txt** to DOWNLOAD requirements
+## Setup
 
-
-**If you don't have Kaggle API to fetch the data:**
-* DOWNLOAD test.csv and train.csv [here](https://www.kaggle.com/competitions/titanic/data)
-* **train.csv and test.csv have to be saved with that EXACT name for the notebook to run**
-
-
-## Provided Data:
-| Variable | Definition | Key |
-|----------|-----------|-----|
-| survival | Survival | 0 = No, 1 = Yes |
-| pclass | Ticket class | 1 = 1st, 2 = 2nd, 3 = 3rd |
-| sex | Sex | |
-| Age | Age in years | |
-| sibsp | number of siblings / spouses aboard the Titanic | |
-| parch | number of parents / children aboard the Titanic | |
-| ticket | Ticket number | |
-| fare | Passenger fare | |
-| cabin | Cabin number | |
-| embarked | Port of Embarkation | C = Cherbourg, Q = Queenstown, S = Southampton |
-
-## Important info from EDA: 
-### 'Age' and 'Fare' carry significant signals to predict survival rate
-<p align = 'center'>
-    <img src = "Images/Age_Survived.png" width = 90% alt = 'Age Survived'>
-    <img src = "Images/Fare_Survived.png" width = 90% alt = 'Fare Survived'>
-</p>
-
-### 'Sex' and 'Pclass' has noticable direct relationship with survival rate 
-<p align = 'center'>
-    <img src = "Images/Sex_Survived.png" width = 37% alt = 'Sex Survived'>
-    <img src = "Images/Pclass_Survived.png" width = 60% alt = 'Pclss survieves'>
-</p>
-
-
-
-## Feature Engineering
-
-### Engineered Features
-| Variable | Method of creating | Purpose | 
-|----------|--------------------|---------|
-| Accompany | SibSp + Parch + 1 | Store family size| 
-| Title | Grouping by gender(e.g. Mr., Mrs)/frequency/social_status | Reduce number of categories | 
-| Married | One-hot encoding on title 'Mrs' | Differenciating 'Mrs' and 'Ms' | 
-| Family Name | Extract the family name from 'name' | Grouping people from same family | 
-| Survival Rate | Target encoding on average survial rate of passenger groups | Reduce categories + create signals for classification| 
-
-### Survival_Rate - 2nd most important feature
-#### Random Forest's Feature Importance: 
-<p align = 'left'>
-    <img src = "Images/Feature_Importances.png" width = 75% alt = 'Sex Survived'>
-</p>
-
-#### 'Survival_Rate' is created as the following diagram:
-
-```mermaid
-flowchart LR 
-    Name["Name"]
-    Ticket["Ticket"]
-    Parch["Parch"]
-    SibSp["SibSp"]
-    
-    Family_Name["Family_Name" = 'name' extraction]
-    Ticket_Count["Ticket_Count = 'Ticket' frequency"]
-    Accompany["Accompany = SibSp+Parch+1"]
-
-    group["Grouped"]
-    target["Target Encoded on 'Survived' feature"]
-    Survival_Rate["Survival_Rate"]
-
-    Name --> Family_Name
-    Ticket --> Ticket_Count
-    Parch --> Accompany
-    SibSp --> Accompany
-
-    Family_Name --> group
-    Ticket_Count --> group
-    Accompany --> group
-    group --> target --> Survival_Rate
+```bash
+pip install -e ".[dev]"
 ```
 
+Data downloads on first use through the Kaggle CLI (needs `~/.kaggle/kaggle.json`)
+into `data/raw/`. Or put `train.csv` and `test.csv` there by hand.
 
-## Model Selection
-Experimented Models:
-* Bootstrap Aggregation Tree-based models: Random Forest, Extra Trees
-* Gradient Boosting models: Catboost (suitable for small dataset)
-* Logistic Regression
-* Supported Vector Machines
-* K Nearest Neighbors 
-* Gaussian Naive Bayes
+## Usage
 
-### Performance on Validation set:
-<p align = 'left'>
-    <img src = "Images/Validation_Performance.png" width = 45%>
-</p>
-
-### Leaderboard Result after Fine-tuning: 
-| Model | Accuracy | 
-|-------|----------|
-|RandomForestClassifier|82.5%|
-|LogisticRegression|80.3%|
-|SVC|78%|
-|ExtraTreesClassifier|81.3%|
-|CatBoostClassifier|77%|
-|Voting Classifier (random forest + logistic regression) | 82.5%| 
-
-## Hyper-parameter Tuning: Optuna Framework
-#### Model's Objective Function
-
-```mermaid
-flowchart TD
-    val_score["val_score: <br/> cross-validation accuracy"]
-    test_score["test_score: <br/> accuracy on test set"]
-    compute["Compute 'gap' = test_score - val_score"]
-    return["Return <br/> 'val_score' & 'gap'"]
-    val_score --> compute 
-    test_score --> compute 
-    compute --> return 
+```bash
+titanic cv                       # all models -> reports/cv_leaderboard.csv
+titanic cv logreg wcg_rule rf    # some models
+titanic tune catboost --trials 40
+titanic submit stack_wcg         # -> submissions/stack_wcg_<time>.csv
+pytest
 ```
 
-**Code:**
-<p align = 'left'>
-    <img src = "Images/Objective_Logic.png" width = 50% alt = 'objective'>r
-</p>
+Any classifier name + `_wcg` (e.g. `catboost_wcg`) forces the WCG rule on women and boys whose
+group is unanimous and lets the model decide everyone else.
 
-#### Fine_tune function
-Calculate the distance to the ideal hyperparamter set
+## The core idea: women-child groups
 
-```mermaid
-flowchart TD 
-    obj["Objective Function"]
-    direction["Maximize 'val_score' & Minimize 'gap'"]
-    floor["gap = min(gap, 0)"]
-    distance["Manhattan Distance on <br/> ((1 - accuracy), gap)"]
+"Women and children first" alone gives 78.7%. Its mistakes are concentrated: women in
+3rd-class families who all died, and boys in families who all lived. In 96% of groups with
+2+ labelled women/boys, they all lived or all died together. `GroupSurvivalEncoder` gives every
+passenger the outcome of the *other* women and boys in their group:
 
-    obj --> direction --> floor --> distance
-```
-**Code:**
-<p center = 'left'>
-    <img src = "Images/Finetune_Logic.png" width = 50% alt = 'objective'>r
-</p>
+- `wcg_n` - how many labelled others
+- `wcg_rate` - their survival rate
+- `wcg_all_died`, `wcg_all_survived` - unanimity flags
 
-By combining the logic from Objective function and Fine-tune function, the program can evaluate the model's ability to generalize (recognizing patterns instead of remembering). As distance = sqrt ((1 - accuracy) ** 2 + (gap) ** 2), the smaller distance is, the better model can generalize
+On training rows a passenger's own label is left out; on unseen rows all labelled members count,
+so the feature means the same thing in both. Because it is a pipeline step, CV refits it per fold.
 
+## Results (CV, 5 folds x 3 repeats, default params)
 
-Please check out the notebook `Titanic_notebook.ipynb` for any more details.
+| Model | CV acc | log loss |
+|---|---|---|
+| gender rule | 0.787 | 0.574 |
+| WCG rule | 0.841 | 0.454 |
+| logreg (compact features) | 0.847 | 0.380 |
+| extra trees | 0.847 | 0.382 |
+| random forest | 0.846 | 0.383 |
+| SVC | 0.846 | 0.409 |
+| logreg | 0.844 | 0.376 |
+| stack (logreg, svc, rf, hgb) | 0.845 | 0.381 |
+| catboost | 0.842 | 0.377 |
+| xgb | 0.841 | 0.376 |
 
-## Reference
+Fold std is ~0.03, so the top models are tied.
 
-This notebook couldn't been completed without referencing the wonderful works of the following authors:
-* https://www.kaggle.com/code/thomascharuel/titanic-getting-above-80-accuracy
-* https://www.kaggle.com/code/krishnamishras/titanic-prediction-model-84-accuracy
-* https://www.kaggle.com/code/abhishek0032/titanic-survival-prediction-feature-engineering
-* https://www.kaggle.com/code/vinothan/titanic-model-with-90-accurac
+Public leaderboard: `stack_wcg` 0.787 (well under CV; it predicts 7 more 3rd-class boys survive than the WCG rule does).
+
+## Ideas to try next
+
+- Tune each model (`titanic tune`), then re-run the leaderboard
+- Pseudo-label confident test rows to enlarge groups
+- Ticket-only group encoder alongside the family one
+- Threshold tuning on OOF probabilities
+- Seed-averaged ensembles
+
+## References
+
+- Chris Deotte, [Titanic using Name only](https://www.kaggle.com/code/cdeotte/titanic-using-name-only-0-81818) - WCG idea
+- v1 references are listed in [`legacy/README.md`](legacy/README.md)

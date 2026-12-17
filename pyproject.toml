@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "titanic"
+version = "2.0.0"
+description = "Titanic survival prediction - group-aware features, leak-free CV"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scikit-learn>=1.4",
+    "optuna",
+    "lightgbm",
+    "xgboost",
+    "catboost",
+    "matplotlib",
+    "kaggle",
+    "kagglehub",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "jupyterlab", "nbformat", "nbconvert", "ipykernel"]
+
+[project.scripts]
+titanic = "titanic.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -5,7 +5,44 @@ __pycache__/
 .ipynb_checkpoints/
 catboost_info/
 tmp
-.claude
+.claude/goal /kaggle-competition
+
+    Continue the optimization loop for `santa-2026` (Optimization / puzzle track,
+    `references/beyond-the-book.md`).
+
+    Goal:
+    - Secure silver first; push for gold if GPU card speedups work.
+    - Never stop early while there is an actionable step (collecting runs, harvesting,
+    submitting, launching the next GPU run, or implementing and GPU-testing the next
+    speedup/move).
+
+    Session start:
+    1. Read `AGENTS.md`, `STATE.md`, the tail of `experiments.csv`, and top of `docs/LOG.md`
+    if needed.
+    2. Run `python -m elf status` and check `python -m elf cloud status` / `pull` and any
+    finished Colab run (starting with `prod10` on Drive `elf-santa/prod10/`).
+    3. Run `python -m elf harvest --download` and auto-submit if strictly better.
+
+    Loop rules:
+    - Follow `kaggle-competition` discipline: one hypothesis at a time, constant benchmark
+    (`10-longest`, `replay`, or equal-time prod), keep only verified gains, log every trial
+    in `experiments.csv` (and detailed notes in `docs/LOG.md`).
+    - Hard compute rules: NO long runs on this laptop; NO CPU gates (build and test search
+    ideas on GPU only). Order of compute: 1. Kaggle GPU/CPU (`elf cloud`), 2. Colab Pro
+    (`docs/COLAB.md`), 3. Modal (stay within $10 paid cap).
+    - Always keep one production GPU run active while iterating on the next bottleneck
+    (currently: insert-D2 speedup in `solvers/gputri`, then untested GPU move ideas in
+    `STATE.md` Next Queue).
+    - Respect all safety rules in `AGENTS.md` (no pushing/publishing, solo, short dashes `-`
+    only, no AI attribution in commits).
+    - Ask me only when a user decision or manual browser click is needed; otherwise pick the
+    best option and proceed.
+
+    Before ending any turn or session:
+    - Update `STATE.md` (live state only), append new trials to `experiments.csv`, add
+    details to `docs/LOG.md` if needed, and report exact best/public/edge totals and what is
+    currently running.
+
 
 # Kaggle data: download with `titanic cv` (auto) or the Kaggle CLI
 data/raw/

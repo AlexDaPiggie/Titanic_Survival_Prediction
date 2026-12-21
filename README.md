@@ -30,11 +30,20 @@ Small data is the whole difficulty. Almost any model scores 0.83-0.85 on CV. Dif
 between good models are smaller than the noise, so picking the "best" one by CV is mostly
 picking luck.
 
-## Data quirks
+## Who survived
+
+[Notebook 01 - Exploratory data analysis](notebooks/01_eda.ipynb)
+
+In the labelled data, 74% of women and girls survived versus 19% of men and boys.
+Titles sharpen that split. 57% of boys titled `Master` survived versus 16% of men
+titled `Mr`.
+
+<p align="center"><img src="reports/figures/07_survival_by_sex.png" width="680" alt="Survival by sex overall and by passenger class. Female survival drops to 50% in third class."></p>
+<p align="center"><img src="reports/figures/08_survival_by_title.png" width="540" alt="Survival by title. Mr 16%, Master 57%, Rare 29%, Miss 70%, Mrs 80%."></p>
 
 **Who you are matters more than anything else.** "Women and children first" holds, but
-class breaks it. 1st/2nd-class women and boys almost all lived. In 3rd class only half
-the women and a third of the boys did.
+class breaks it. 1st/2nd-class women and boys almost all lived. In 3rd class half
+the women and about 4 in 10 boys survived.
 
 **Families share a fate.** Group passengers by surname, class, ticket, port and fare, then
 look only at women and boys (title "Master"). In 97% of groups with 2+ labelled women/boys,
@@ -44,7 +53,21 @@ they all lived or all died together.
 
 <p align="center"><em>Figure 1. Left: survival by person type and class. Right: women/boys in the same group almost always share a fate.</em></p>
 
-This gives the core feature, the **women-child-group (WCG)** signal (idea from
+Passengers in groups of three or four survived more often than solo travellers.
+Survival dropped in larger groups, where the sample sizes were smaller.
+
+<p align="center"><img src="reports/figures/09_group_size.png" width="640" alt="Survival by travel group size. Groups of three peak at 61%, compared with 29% for solo travellers."></p>
+
+Dividing the ticket fare by the number of passengers sharing it reduces the overlap
+in fares between classes.
+
+<p align="center"><img src="reports/figures/10_fare_per_person.png" width="680" alt="Fare distributions overlap less across classes after dividing each fare by the number of passengers on the ticket."></p>
+
+## Which features mattered
+
+[Notebook 02 - Features and leakage checks](notebooks/02_features.ipynb)
+
+The shared fate of travel groups gives the core feature, the **women-child-group (WCG)** signal (idea from
 [Chris Deotte](https://www.kaggle.com/code/cdeotte/titanic-using-name-only-0-81818)):
 for each passenger, how many *other* women/boys in their group are labelled and how many
 survived. The rule built on it:
@@ -55,7 +78,8 @@ survived. The rule built on it:
 
 This rule alone scores 0.801 on the LB, beating most model-heavy notebooks.
 
-**Other features.** Everything else is built from train + test together, without labels:
+**Other features.** Raw features are built from train + test together without survival labels.
+Age imputation is fitted on each training fold.
 
 | Feature | What it is | Why |
 |---|---|---|
@@ -68,7 +92,18 @@ This rule alone scores 0.801 on the LB, beating most model-heavy notebooks.
 
 Missing values: Age 20%, Cabin 77%, Embarked 2 rows, Fare 1 row.
 
+On one held-out split, shuffling `title`, `group_id` or `is_female` hurt the
+random forest's log loss the most. This measures how much the fitted model relies on
+those inputs and any features derived from them.
+
+<p align="center"><img src="reports/figures/11_feature_importance.png" width="570" alt="Held-out permutation importance. Title, group ID, and the female indicator have the largest effect on log loss."></p>
+
+Shuffling the survival labels dropped CV accuracy from 0.845 to 0.597, close to the
+0.616 majority-class baseline.
+
 ## Validation setup
+
+[Notebook 04 - Validation](notebooks/04_validation.ipynb)
 
 CV on 891 rows is noisy, and group features make it easy to leak labels. The setup:
 
@@ -76,11 +111,13 @@ CV on 891 rows is noisy, and group features make it easy to leak labels. The set
 
 <p align="center"><em>Figure 2. How every run is judged. Encoders refit inside each fold; a change is kept only if the paired interval is above zero.</em></p>
 
-- **Leak-free groups.** The WCG feature is a pipeline step, refit in every fold. A passenger
-  never sees their own label. Sanity test: with shuffled labels CV drops to chance (0.597).
-- **No train/test shift.** A classifier cannot tell train from test rows (AUC 0.507).
-- **10 folds, not 5.** Group features need labelled group-mates. With 10 folds, CV rows have
-  about as many as real test rows do (37.8% vs 39.3%), so group features are judged fairly.
+- **Group labels stay inside the fold.** The WCG encoder uses other group members' labels
+  for training rows and only training-fold labels for validation rows.
+- **Train and test look similar.** A classifier trained to distinguish them scored 0.507 AUC
+  on the features checked.
+- **Why 10 folds.** In the current grouping, 45.0% of women and boys in 10-fold CV
+  have a labelled group-mate, close to 43.4% among the Kaggle test rows. That takes
+  half as many fits per repeat as 20-fold CV.
 
 <p align="center"><img src="reports/figures/03_fold_coverage.png" width="460" alt="With 10 folds, CV rows see about as many labelled group-mates as real test rows."></p>
 
@@ -98,12 +135,22 @@ One CV accuracy is good to about +/- 2.5%. Two models 1 point apart are a coin f
 
 - **Paired comparison.** Two models scored on the same splits share most of their noise.
   Bootstrapping the per-passenger difference (by travel group, since families share a fate)
-  gives a much sharper answer than comparing two scores.
+  gives a narrower interval. Extra Trees and the WCG rule disagreed on 43 passengers.
+  Extra Trees gained 0.70 percentage points, with a paired 95% interval of -0.20 to +1.59 points.
 - **Every run logged** in [`experiments.csv`](experiments.csv): change, CV, LB, runtime, kept or not.
 
-## What worked
+## What the model comparisons showed
 
-**First finding: no single model clearly beats the hand rule on accuracy.** Every model's
+[Notebook 03 - Modelling](notebooks/03_modeling.ipynb)
+
+The logged single models clustered around 84-85% CV accuracy, with overlapping
+95% intervals. Their out-of-fold survival probabilities were also highly correlated
+(roughly 0.92-1.00), so adding models often meant averaging similar predictions.
+
+<p align="center"><img src="reports/figures/12_model_accuracy.png" width="620" alt="Cross-validation accuracy and bootstrap intervals. The single models cluster near the WCG rule, with overlapping intervals."></p>
+<p align="center"><img src="reports/figures/13_model_agreement.png" width="520" alt="Correlation heatmap. Out-of-fold probabilities are highly correlated across the ten machine learning models."></p>
+
+**No single model clearly beats the hand rule on accuracy.** Every single model's
 95% interval crosses zero. Models do give much better probabilities (log loss ~0.37 vs 0.45),
 which matters later for blending.
 
@@ -111,7 +158,10 @@ which matters later for blending.
 
 <p align="center"><em>Figure 4. Accuracy gain of single models over the WCG rule. Every interval crosses zero.</em></p>
 
-So the final model is "rule + careful exceptions":
+## What worked
+
+The final model combines six shallow tree models with group rules and stricter cut-offs
+for men and third-class boys.
 
 <p align="center"><img src="scripts/diagrams/readme_pipeline.png" width="600" alt="The final pipeline: a blend of 6 shallow tree models, then group rules on top."></p>
 

@@ -1,12 +1,14 @@
 """Regenerate the README figures into reports/figures/.
 
-Fast: no model training. Uses the data, the run log (reports/runs) and the
-logged leaderboard scores. Run from the repo root:
+Uses the data, the run log (reports/runs), the logged leaderboard scores and
+saved notebook outputs. No model training. Run from the repo root:
 
     python scripts/make_readme_figures.py
 """
 
+import json
 import warnings
+from base64 import b64decode
 from pathlib import Path
 
 import matplotlib
@@ -21,12 +23,27 @@ from titanic.data import load_raw
 from titanic.encoders import GroupSurvivalEncoder
 from titanic.evaluate import compare
 from titanic.features import build_frames
-from titanic.plots import DIED, GRID, INK, MUTED, SURVIVED, set_style
+from titanic.plots import DIED, GRID, INK, MUTED, SURVIVED, rate_bars, set_style
 from titanic.runs import load_log, load_run
 
 warnings.filterwarnings("ignore")
 OUT = Path("reports/figures")
 GOOD = "#0aac23"
+
+# Saved notebook figures that don't already have a README counterpart.
+# Match code by its title or axis label so notebook cell order can change.
+NOTEBOOK_FIGURES = {
+    "01_eda": {
+        "Survival by sex": "07_survival_by_sex.png",
+        "Survival by title": "08_survival_by_title.png",
+        "Fare (per ticket)": "10_fare_per_person.png",
+    },
+    "02_features": {"Permutation importance (raw input columns)": "11_feature_importance.png"},
+    "03_modeling": {
+        "CV accuracy, 95% interval from group bootstrap": "12_model_accuracy.png",
+        "Correlation of out-of-fold probabilities": "13_model_agreement.png",
+    },
+}
 
 # Plain single models (default params) for the paired-gain chart.
 CORE_MODELS = {"knn", "extra_trees", "rf", "logreg_compact", "logreg", "xgb", "lgbm",
@@ -103,6 +120,32 @@ def fig_unanimous(X, y):
     ax.set_title(f"Women/boys in the same group share a fate ({(cat != 'mixed').mean():.0%} unanimous)")
     ax.set_ylabel(f"groups with 2+ labelled women/boys (n={len(g)})")
     save(fig, "02_group_fate.png")
+
+
+def fig_group_size(X, y):
+    sizes = X.assign(Survived=y).groupby("group_size")["Survived"].agg(["mean", "size"])
+    fig, ax = plt.subplots(figsize=(7.5, 3.4))
+    rate_bars(ax, sizes["mean"], sizes["size"], title="Survival by travel group size")
+    ax.set_xlabel("people in group (train + test)")
+    save(fig, "09_group_size.png")
+
+
+def export_notebook_figures():
+    for notebook, figures in NOTEBOOK_FIGURES.items():
+        path = Path("notebooks") / f"{notebook}.ipynb"
+        cells = json.loads(path.read_text(encoding="utf-8"))["cells"]
+        for title, filename in figures.items():
+            images = [
+                output["data"]["image/png"]
+                for cell in cells
+                if cell["cell_type"] == "code" and title in "".join(cell["source"])
+                for output in cell.get("outputs", [])
+                if "image/png" in output.get("data", {})
+            ]
+            if len(images) != 1:
+                raise ValueError(f"Expected one saved PNG for {title!r} in {path}")
+            (OUT / filename).write_bytes(b64decode(images[0]))
+            print("wrote", OUT / filename)
 
 
 def fig_coverage(X, y, X_test):
@@ -206,6 +249,8 @@ def main():
     fig_paired(X, y)
     fig_cv_vs_lb()
     fig_lb_steps()
+    fig_group_size(X, y)
+    export_notebook_figures()
 
 
 if __name__ == "__main__":

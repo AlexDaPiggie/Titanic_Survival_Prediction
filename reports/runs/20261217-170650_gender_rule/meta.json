@@ -1,0 +1,23 @@
+{
+  "run_id": "20261217-170650_gender_rule",
+  "model": "gender_rule",
+  "plan": {
+    "n_splits": 10,
+    "n_repeats": 5,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {},
+  "note": "baseline v2, default params",
+  "metrics": {
+    "acc": 0.7867564534231201,
+    "acc_split_sd": 0.0,
+    "acc_se": 0.015445428826718241,
+    "logloss": 0.5739044771548877,
+    "brier": 0.1805948372615039,
+    "auc": 0.7668727830505226,
+    "pred_rate": 0.35241301907968575,
+    "seconds": 0.6067219999968074
+  }
+}

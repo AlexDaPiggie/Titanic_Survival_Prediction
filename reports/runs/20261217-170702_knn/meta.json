@@ -1,0 +1,23 @@
+{
+  "run_id": "20261217-170702_knn",
+  "model": "knn",
+  "plan": {
+    "n_splits": 10,
+    "n_repeats": 5,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {},
+  "note": "baseline v2, default params",
+  "metrics": {
+    "acc": 0.8511784511784513,
+    "acc_split_sd": 0.0033744773015427247,
+    "acc_se": 0.012344197059961697,
+    "logloss": 0.48773061526720324,
+    "brier": 0.11551662506574045,
+    "auc": 0.8962414384473631,
+    "pred_rate": 0.3656565656565657,
+    "seconds": 1.4678499999863561
+  }
+}

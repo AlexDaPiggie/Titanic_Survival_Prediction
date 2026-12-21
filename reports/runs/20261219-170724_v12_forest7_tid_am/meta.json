@@ -1,0 +1,31 @@
+{
+  "run_id": "20261219-170724_v12_forest7_tid_am",
+  "model": "v12_forest7_tid_am",
+  "plan": {
+    "n_splits": 3,
+    "n_repeats": 15,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {
+    "weights": {
+      "t0_rf_g7": 0.11678526502302475,
+      "t1_rf_e7": 0.13615676711533103,
+      "t1_rf_g7": 0.1266298195118946,
+      "t0_et_g7": 0.12212693840678875,
+      "t1_et_e7": 0.13830120994295111,
+      "t1_cat": 0.18000000000000496,
+      "t1p_cat": 0.18000000000000496
+    },
+    "mode": "logit",
+    "thr_am": 0.65,
+    "thr_p3b": 0.58
+  },
+  "note": "v12 forest7 (forest6 + t1p_cat) + Deotte TicketId rail + full am gate (logit)",
+  "metrics": {
+    "acc": 0.842499064721287,
+    "logloss": 0.3695421464378628,
+    "brier": 0.1112568714193622
+  }
+}

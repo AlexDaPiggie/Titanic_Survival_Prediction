@@ -1,0 +1,24 @@
+\documentclass[border=6pt]{standalone}
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}[x=4.2mm,y=5mm]
+\pgfmathsetseed{7}
+\foreach \r in {1,2,3}{
+  \foreach \k in {1,2,3}{
+    \pgfmathsetmacro{\yy}{-((\r-1)*3.6+(\k-1))}
+    \node[lab, anchor=east] at (-0.4,\yy+0.4) {repeat \r, fold \k};
+    \foreach \j in {0,...,29}{
+      \pgfmathsetmacro{\part}{int(mod(\j*7+\r*11+int(\j/3)*\r,3)+1)}
+      \ifnum\part=\k
+        \fill[black!75] (\j,\yy) rectangle ++(0.85,0.8);
+      \else
+        \draw[black!40, line width=0.3pt] (\j,\yy) rectangle ++(0.85,0.8);
+      \fi
+    }
+  }
+}
+\node[lab] at (15,-10.3) {$\vdots$\quad 15 repeats $\times$ 3 folds $=$ 45 scores, averaged};
+\draw[black!40, line width=0.3pt] (0,1.4) rectangle ++(0.85,0.8); \node[lab, anchor=west] at (1.1,1.8) {model learns from this row};
+\fill[black!75] (12,1.4) rectangle ++(0.85,0.8); \node[lab, anchor=west] at (13.1,1.8) {model is tested on this row};
+\end{tikzpicture}
+\end{document}

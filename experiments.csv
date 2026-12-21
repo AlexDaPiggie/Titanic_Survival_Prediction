@@ -1,0 +1,81 @@
+exp_id,timestamp,change,CV,CV_group_blind,CV_logloss,LB,pred_pos_test,runtime,kept,notes
+base_001,2026-12-17T17:06:50,baseline v2 gender_rule,0.78676,0.78676,0.5739,,152.0,0.61,True,baseline gender rule
+base_002,2026-12-17T17:06:51,baseline v2 wcg_rule,0.84287,0.78676,0.4506,0.80143,151.0,0.78,True,baseline v2 WCG rule
+base_003,2026-12-18T08:57:08,baseline v2 wcg_kin_rule,0.84512,0.78676,0.44567,0.81339,140.0,2.12,True,baseline v2 WCG + kin rule
+base_004,2026-12-17T17:08:19,baseline v2 xgb default,0.84534,0.80359,0.36839,,,5.31,True,best logloss v2 single model
+base_005,2026-12-17T17:07:35,baseline v2 rf default,0.84871,0.81369,0.37755,,,32.8,True,best SGKF10 v2 single model
+m_wcg_kin_rule,2026-12-18T11:40:07,v3 wcg_kin_rule (Modal tuned + group-dropout),0.84826,0.7991,0.43877,,141.0,1.74,True,brier=0.13139
+m_eb_hybrid,2026-12-18T11:40:08,v3 eb_hybrid (Modal tuned + group-dropout),0.84534,0.83277,0.36287,,152.0,216.71,False,brier=0.11151
+m_demo_spline_lr,2026-12-18T11:40:08,v3 demo_spline_lr (Modal tuned + group-dropout),0.82963,0.83389,0.41354,,154.0,2.84,True,brier=0.12705
+m_demo_svc,2026-12-18T11:40:08,v3 demo_svc (Modal tuned + group-dropout),0.83749,0.82604,0.42419,,144.0,5.55,True,brier=0.13001
+m_demo_rf_bin,2026-12-18T11:40:08,v3 demo_rf_bin (Modal tuned + group-dropout),0.83838,0.83053,0.38695,,154.0,53.13,True,brier=0.11806
+m_demo_lgbm,2026-12-18T11:40:08,v3 demo_lgbm (Modal tuned + group-dropout),0.83322,0.84287,0.39472,,152.0,4.77,True,brier=0.12122
+m_demo_catboost,2026-12-18T11:40:09,v3 demo_catboost (Modal tuned + group-dropout),0.83367,0.82716,0.38912,,155.0,10.4,True,brier=0.11977
+m_logreg_full,2026-12-18T11:40:09,v3 logreg_full (Modal tuned + group-dropout),0.84893,0.80584,0.36576,,155.0,3.99,True,brier=0.11152
+m_spline_lr_full,2026-12-18T11:40:09,v3 spline_lr_full (Modal tuned + group-dropout),0.84602,0.80584,0.36862,,155.0,5.2,False,brier=0.11226
+m_lda_full,2026-12-18T11:40:09,v3 lda_full (Modal tuned + group-dropout),0.84938,0.80696,0.40811,,156.0,3.83,True,brier=0.11722
+m_svc_full,2026-12-18T11:40:09,v3 svc_full (Modal tuned + group-dropout),0.85028,0.79349,0.38001,,159.0,9.48,True,brier=0.11580
+m_knn_clean,2026-12-18T11:40:10,v3 knn_clean (Modal tuned + group-dropout),0.844,0.78227,0.81055,,155.0,3.38,True,brier=0.12483
+m_rf_bin,2026-12-18T11:40:10,v3 rf_bin (Modal tuned + group-dropout),0.84714,0.81706,0.35955,,155.0,55.19,True,brier=0.10845
+m_et_bin,2026-12-18T11:40:10,v3 et_bin (Modal tuned + group-dropout),0.84602,0.80808,0.35685,,160.0,40.78,False,brier=0.10907
+m_hgb_full,2026-12-18T11:40:10,v3 hgb_full (Modal tuned + group-dropout),0.85275,0.80696,0.3542,,154.0,9.51,True,brier=0.10829
+m_lgbm_full,2026-12-18T11:40:10,v3 lgbm_full (Modal tuned + group-dropout),0.84512,0.81145,0.35711,,151.0,8.51,False,brier=0.10926
+m_xgb_mono,2026-12-18T11:40:10,v3 xgb_mono (Modal tuned + group-dropout),0.84377,0.81481,0.35814,,150.0,8.71,False,brier=0.10975
+m_catboost_full,2026-12-18T11:40:11,v3 catboost_full (Modal tuned + group-dropout),0.8514,0.80359,0.35511,,153.0,48.36,False,brier=0.10911
+m_mlp_full,2026-12-18T11:40:11,v3 mlp_full (Modal tuned + group-dropout),0.82941,0.79012,0.46774,,154.0,139.27,True,brier=0.13425
+ens_uniform_prob,2026-12-18T11:40:11,v3 ensemble uniform_prob (13 models),0.85432,,0.3624,,144.0,0.0,True,thr=0.5000 brier=0.10958
+ens_pso_only_logit,2026-12-18T11:40:11,v3 ensemble pso_only_logit (13 models),0.85365,,0.36336,,144.0,2.57,True,thr=0.5104 brier=0.11018
+ens_swarm_prob,2026-12-18T11:40:11,v3 ensemble swarm_prob (13 models),0.84893,,0.35645,,148.0,18.13,True,thr=0.4906 brier=0.10831
+ens_swarm_logit,2026-12-18T11:40:12,v3 ensemble swarm_logit (13 models),0.85208,,0.36321,,145.0,24.68,True,thr=0.5014 brier=0.11033
+ens_swarm_logit_rail,2026-12-18T11:40:12,v3 ensemble swarm_logit_rail (13 models),0.85634,,0.35716,0.78708,145.0,25.15,False,"thr=0.5014 brier=0.10814 | LB=0.78708 (ref 60076719, CV-LB gap)"
+v4_wcg_kin_rule,2026-12-18T12:56:22,"v4 wcg_kin_rule (SGKF/3x15 tuned, p_drop=0.50)",0.84826,0.7991,0.43877,,141.0,2.4,False,cv3x15=0.84175 ll3=0.45307
+v4_demo_logreg,2026-12-18T12:56:22,"v4 demo_logreg (SGKF/3x15 tuned, p_drop=0.50)",0.82671,0.82604,0.42159,,152.0,2.05,True,cv3x15=0.82634 ll3=0.42392
+v4_demo_spline_lr,2026-12-18T12:56:22,"v4 demo_spline_lr (SGKF/3x15 tuned, p_drop=0.50)",0.82873,0.82941,0.41464,,155.0,2.71,True,cv3x15=0.83008 ll3=0.41938
+v4_demo_lda,2026-12-18T12:56:22,"v4 demo_lda (SGKF/3x15 tuned, p_drop=0.50)",0.82088,0.82155,0.45298,,147.0,1.87,True,cv3x15=0.81811 ll3=0.45836
+v4_demo_svc,2026-12-18T12:56:22,"v4 demo_svc (SGKF/3x15 tuned, p_drop=0.50)",0.83367,0.83502,0.41975,,152.0,5.41,True,cv3x15=0.82993 ll3=0.42597
+v4_demo_rf_bin,2026-12-18T12:56:22,"v4 demo_rf_bin (SGKF/3x15 tuned, p_drop=0.50)",0.83389,0.82379,0.39997,,158.0,43.73,False,cv3x15=0.83105 ll3=0.40921
+v4_demo_et_bin,2026-12-18T12:56:22,"v4 demo_et_bin (SGKF/3x15 tuned, p_drop=0.50)",0.83143,0.82492,0.40568,,161.0,30.74,True,cv3x15=0.82679 ll3=0.41469
+v4_demo_hgb,2026-12-18T12:56:22,"v4 demo_hgb (SGKF/3x15 tuned, p_drop=0.50)",0.84085,0.83726,0.39528,,157.0,9.32,True,cv3x15=0.83098 ll3=0.40848
+v4_demo_lgbm,2026-12-18T12:56:22,"v4 demo_lgbm (SGKF/3x15 tuned, p_drop=0.50)",0.83075,0.82267,0.40088,,152.0,4.97,False,cv3x15=0.83023 ll3=0.40846
+v4_demo_xgb_mono,2026-12-18T12:56:23,"v4 demo_xgb_mono (SGKF/3x15 tuned, p_drop=0.50)",0.83255,0.82716,0.40187,,155.0,4.82,True,cv3x15=0.83068 ll3=0.41141
+v4_demo_catboost,2026-12-18T12:56:23,"v4 demo_catboost (SGKF/3x15 tuned, p_drop=0.50)",0.83255,0.83165,0.38733,,156.0,12.4,True,cv3x15=0.83165 ll3=0.39826
+v4_eb_hybrid,2026-12-18T12:56:23,"v4 eb_hybrid (SGKF/3x15 tuned, p_drop=0.50)",0.84602,0.83165,0.365,,150.0,105.51,True,cv3x15=0.84078 ll3=0.38117
+v4_logreg_full,2026-12-18T12:56:23,"v4 logreg_full (SGKF/3x15 tuned, p_drop=0.50)",0.84646,0.81481,0.3755,,150.0,5.09,True,cv3x15=0.84310 ll3=0.38545
+v4_spline_lr_full,2026-12-18T12:56:23,"v4 spline_lr_full (SGKF/3x15 tuned, p_drop=0.50)",0.83906,0.81481,0.36716,,148.0,6.57,True,cv3x15=0.83629 ll3=0.38539
+v4_lda_full,2026-12-18T12:56:23,"v4 lda_full (SGKF/3x15 tuned, p_drop=0.50)",0.84624,0.81257,0.41269,,154.0,5.35,True,cv3x15=0.84003 ll3=0.42707
+v4_svc_full,2026-12-18T12:56:23,"v4 svc_full (SGKF/3x15 tuned, p_drop=0.50)",0.84714,0.79686,0.40124,,155.0,10.09,True,cv3x15=0.83060 ll3=0.41261
+v4_rf_bin,2026-12-18T12:56:23,"v4 rf_bin (SGKF/3x15 tuned, p_drop=0.50)",0.84714,0.83277,0.37561,,146.0,46.35,True,cv3x15=0.84362 ll3=0.39902
+v4_et_bin,2026-12-18T12:56:23,"v4 et_bin (SGKF/3x15 tuned, p_drop=0.50)",0.844,0.82941,0.37387,,146.0,37.39,True,cv3x15=0.84018 ll3=0.39948
+v4_hgb_full,2026-12-18T12:56:23,"v4 hgb_full (SGKF/3x15 tuned, p_drop=0.50)",0.84085,0.80359,0.36254,,149.0,11.95,True,cv3x15=0.83120 ll3=0.39149
+v4_lgbm_full,2026-12-18T12:56:24,"v4 lgbm_full (SGKF/3x15 tuned, p_drop=0.50)",0.84175,0.82492,0.36617,,149.0,8.87,True,cv3x15=0.83307 ll3=0.39381
+v4_xgb_mono,2026-12-18T12:56:24,"v4 xgb_mono (SGKF/3x15 tuned, p_drop=0.50)",0.84175,0.82379,0.36814,,148.0,10.88,False,cv3x15=0.83419 ll3=0.39292
+v4_catboost_full,2026-12-18T12:56:24,"v4 catboost_full (SGKF/3x15 tuned, p_drop=0.50)",0.85028,0.82716,0.35611,,145.0,56.91,True,cv3x15=0.84355 ll3=0.37765
+v4_mlp_full,2026-12-18T12:56:24,"v4 mlp_full (SGKF/3x15 tuned, p_drop=0.50)",0.83367,0.82155,0.45986,,148.0,115.62,True,cv3x15=0.82252 ll3=0.49699
+ens_v4_gated_swarm,2026-12-18T12:56:24,v4 ensemble v4_gated_swarm,0.85297,,0.35756,,144.0,32.38,True,cv3x15=0.84691 ll3=0.37456 brier=0.11012
+ens_v4_calibrated_swarm,2026-12-18T12:56:24,v4 ensemble v4_calibrated_swarm,0.85073,,0.3605,,141.0,18.18,True,cv3x15=0.84781 ll3=0.37412 brier=0.11090
+ens_v4_deotte_gated_swarm,2026-12-18T16:16:19,v4 WCG-gated multi-swarm (men->PoolA + fold thr_male + WCG/kin rail),0.85455,0.83951,0.36901,0.79425,136.0,148.72,True,ShipCV=0.85476 cv3x15=0.84841 thr_male=0.590 | LB=0.79425 (ref 60084857)
+ens_v5_transductive_swarm,2026-12-18T17:09:49,v5 16-model dual-view random-subspace + coarse-LOO multi-swarm (v5_11col),0.8431,,0.38793,0.80382,144.0,1469.1,True,SPLIT3_PLAN 3x15 brier=0.11805 vs_kin=+0.00135(P=0.63) vs_rf=+0.00995(P=0.99) | LB=0.80382 (ref 60086707)
+ens_v6_joint_swarm,2026-12-19T08:50:47,v6 16-model zero-leak dual-view group-dropout joint multi-swarm (v6_prob_rail),0.85477,0.82716,0.35701,,155.0,729.2,True,CV10x5 brier=0.10850 SGKF10_ll=0.41347 vs_kin=+0.00359(P=0.74) gate=False
+ens_v62_joint_swarm,2026-12-19T09:20:54,v6.2 16-model dual-granularity View S joint multi-swarm (v6_logit_rail),0.84916,0.82492,0.36031,,147.0,1320.23,True,CV10x5 brier=0.10982 SGKF10_ll=0.41957 vs_kin=-0.00202(P=0.33) gate=False
+ens_v62_fam7_swarm,2026-12-19T09:29:00,v6.2 7-family capped 15-model zero-leak multi-swarm (logit),0.85634,0.82492,0.36062,0.80143,145.0,64.37,True,repCV10=0.85095 brier=0.10984 SGKF10_ll=0.42250 P1m=2/55 P3f=52/72 P3b=7/17 | LB=0.80143 (ref 60125261)
+ens_v7_mega_swarm,2026-12-19T10:08:07,v7 16-model 6-family aligned transductive + Konstantin 6-feat mega-swarm (v7_logit_rail),0.84624,,0.3821,,144.0,1037.89,True,SPLIT3_PLAN rep=0.84018 brier=0.11693 beats_all=True P1m=3/55 P3f=51/72 P3b=6/17
+ens_v7_forest6_swarm,2026-12-19T10:17:58,v7 forest-anchored 6-model multi-view 5-algorithm swarm + blind-spot gate (logit),0.84003,,0.37323,0.82296,140.0,33.44,True,SPLIT3_PLAN meanOOF=0.84624 brier=0.11242 P1m=2/55 P3f=49/72 P3b=5/17 | LB=0.82296 (ref 60126894; GOAL MET)
+ens_v8_top6_swarm,2026-12-19T15:16:03,v8 top-6 aligned View T1 + group_id + FarePP 5-algo swarm + gate (logit),0.84302,,0.36964,0.811,141.0,16.16,False,SPLIT3_PLAN meanOOF=0.85073 brier=0.11138 vs_v7=+0.00329(P=0.96) P1m=3/55 P3f=52/72 P3b=5/17 diff_v7=9 | LB=0.81100 (ref 60135265)
+ens_v9_p3f_swarm,2026-12-19T15:27:13,v9 v7_forest6 + 5-fw P3_Fem_noWCG multi-swarm + P1/2 prot + wcg_member==0 gate (alpha=0.75),0.83988,,0.37404,,138.0,56.17,False,SPLIT3 meanOOF=0.84848 brier=0.11266 SGKF_P3f=0.5556 vs_v7=-0.00075(P=0.42) P1m=2/55 P3f=47/72 P3b=5/17 diff_v7=12
+ens_v9_p3f_swarm,2026-12-19T15:30:53,v9 v7_forest6 + 5-fw P3_Fem_noWCG multi-swarm + P1/2 prot + wcg_member==0 gate (alpha=0.75),0.844,,0.37268,0.80143,139.0,28.58,False,SPLIT3 meanOOF=0.85185 brier=0.11205 SGKF_P3f=0.6528 vs_v7=+0.00337(P=0.79) P1m=2/55 P3f=48/72 P3b=5/17 diff_v7=13 | LB=0.80143 (ref 60135551)
+ens_v10_wcg_prob,2026-12-19T15:56:22,v10 WCG-clean View T + K 5-algo swarm + full adult-male gate (v10_wcg_prob),0.84198,,0.36987,,152.0,941.66,False,SPLIT3 meanOOF=0.85073 brier=0.11156 P1m=2/55 P3f=59/72 P3b=7/17 d7=16
+ens_v10_wcg_logit,2026-12-19T15:56:22,v10 WCG-clean View T + K 5-algo swarm + full adult-male gate (v10_wcg_logit),0.84198,,0.36977,,152.0,941.66,False,SPLIT3 meanOOF=0.85073 brier=0.11153 P1m=2/55 P3f=59/72 P3b=7/17 d7=16
+ens_v10_dual_prob,2026-12-19T15:56:23,v10 WCG-clean View T + K 5-algo swarm + full adult-male gate (v10_dual_prob),0.84145,,0.3676,0.80382,144.0,941.66,False,SPLIT3 meanOOF=0.84961 brier=0.11080 P1m=1/55 P3f=55/72 P3b=4/17 d7=10 | LB=0.80382 (ref 60136319)
+ens_v10_dual_logit,2026-12-19T15:56:23,v10 WCG-clean View T + K 5-algo swarm + full adult-male gate (v10_dual_logit),0.84153,,0.3676,,144.0,941.66,False,SPLIT3 meanOOF=0.84961 brier=0.11081 P1m=1/55 P3f=55/72 P3b=4/17 d7=10
+ens_v11_foundation_swarm,2026-12-19T16:12:59,v11_foundation_swarm View T0/T1 + WCG rail/gate (prob),0.83442,,0.37375,,113.0,435.18,False,SPLIT3 meanOOF=0.84512 brier=0.11314 P1m=2/55 P3f=32/72 P3b=4/17 d7=27 p12f=9
+ens_v11_deep_only_swarm,2026-12-19T16:13:06,v11_deep_only_swarm View T0/T1 + WCG rail/gate (prob),0.82858,,0.37409,,85.0,435.18,False,SPLIT3 meanOOF=0.84400 brier=0.11378 P1m=1/55 P3f=11/72 P3b=4/17 d7=55 p12f=15
+ens_v7_9mod_swarm,2026-12-19T16:24:54,v7 9-model 3-view 5-family 5-algorithm swarm + blind-spot gate (logit),0.84265,,0.37107,0.81818,142.0,59.07,False,SPLIT3_PLAN meanOOF=0.85185 brier=0.11178 P_better=0.910 P1m=2/55 P3f=52/72 P3b=4/17 p12f=0 d7=4 | LB=0.81818 (ref 60138657)
+ens_v12_forest6_tid,2026-12-19T16:55:58,v12 v12_forest6_tid View T0p/T1p + Deotte TicketId WCG rail (logit),0.8413,,0.36983,0.82535,139.0,650.04,True,SPLIT3_PLAN obj=0.22867 meanOOF=0.84848 brier=0.11129 P_better=0.807 P1m=2/55 P3f=47/72 P3b=6/17 p12f=0 bad_kin=False d7=5 | LB=0.82535 (ref 60139835; NEW BEST)
+ens_v12_t1p_forest6_tid,2026-12-19T16:56:21,v12 v12_t1p_forest6_tid View T0p/T1p + Deotte TicketId WCG rail (logit),0.84227,,0.37017,,136.0,650.04,False,SPLIT3_PLAN obj=0.22820 meanOOF=0.84848 brier=0.11113 P_better=0.943 P1m=2/55 P3f=44/72 P3b=6/17 p12f=0 bad_kin=False d7=12
+ens_v12_t1p_full_tid,2026-12-19T16:56:49,v12 v12_t1p_full_tid View T0p/T1p + Deotte TicketId WCG rail (logit),0.84227,,0.37019,0.81339,136.0,650.04,False,SPLIT3_PLAN obj=0.22817 meanOOF=0.84848 brier=0.11116 P_better=0.940 P1m=2/55 P3f=45/72 P3b=5/17 p12f=0 bad_kin=False d7=12 | LB=0.81339 (ref 60139636)
+ens_v12_forest7_tid_am,2026-12-19T17:08:47,v12 forest7 (forest6 + t1p_cat) + Deotte TicketId rail + full am gate (logit),0.84265,,0.36958,0.82535,137.0,39.3,False,SPLIT3_PLAN obj=0.22849 meanOOF=0.85073 brier=0.11124 P_better=0.829 P1m=0/55 P3f=47/72 P3b=6/17 p12f=0 bad_kin=False d_v12=2 | LB=0.82535 (ref 60139978)
+ens_v13_forest6_tnum5,2026-12-19T17:13:08,v13 forest6 + numeric ticket-neighborhood WCG rail d<=5 (logit),0.84212,,0.36926,0.81339,140.0,31.81,False,SPLIT3_PLAN obj=0.22832 meanOOF=0.84848 brier=0.11103 P_better=0.688 P1m=2/55 P3f=48/72 P3b=6/17 p12f=0 bad_kin=False d_v12=5 | LB=0.81339 (ref 60140167)
+ens_v14_forest6_tid_safe,2026-12-19T17:18:18,v14 forest6 + non-destructive Deotte TicketId rail p_min_live=0.45 (logit),0.8413,,0.36983,0.83014,137.0,32.13,True,SPLIT3_PLAN obj=0.22867 meanOOF=0.84848 brier=0.11129 P_better=0.000 P1m=2/55 P3f=46/72 P3b=5/17 p12f=0 bad_kin=False d_v12=2 | LB=0.83014 (ref 60140395; GOAL EXCEEDED)
+ens_v15_fem_die,2026-12-19T19:06:46,"v14 + solo-female non-WCG XGB die rule p<=0.08 (Deotte kernel method, in-fold labels)",0.84220,,,0.83014,127.0,300,False,"SPLIT3 OOF 0.84130->0.84220 P_better=0.715 test flips=10 net 0 on LB (ref 60144808); 7-model swarm variants of fem/male overrides: CV worse, 0 test flips"
+v16_tabicl_half,2026-12-19T19:25:00,"v14 logit-averaged 50% with TabICL v2 (View T0/T1, Modal T4)",0.84018,,,,139.0,600,False,"gate FAIL: OOF 0.84130->0.84018, P_better=0.243, exp gain -0.5, not submitted"
+v16_tabicl_rails,2026-12-19T19:25:00,"TabICL v2 alone + v14 rails/gates",0.82948,,,,137.0,600,False,"gate FAIL, not submitted"

@@ -1,0 +1,23 @@
+{
+  "run_id": "20261217-170801_extra_trees",
+  "model": "extra_trees",
+  "plan": {
+    "n_splits": 10,
+    "n_repeats": 5,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {},
+  "note": "baseline v2, default params",
+  "metrics": {
+    "acc": 0.84983164983165,
+    "acc_split_sd": 0.004102282128506618,
+    "acc_se": 0.012550949513702612,
+    "logloss": 0.3765424189086509,
+    "brier": 0.11437183827817819,
+    "auc": 0.8889741049649015,
+    "pred_rate": 0.3526374859708193,
+    "seconds": 26.120678000006592
+  }
+}

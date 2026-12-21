@@ -1,0 +1,30 @@
+{
+  "run_id": "20261219-165621_v12_t1p_forest6_tid",
+  "model": "v12_t1p_forest6_tid",
+  "plan": {
+    "n_splits": 3,
+    "n_repeats": 15,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {
+    "weights": {
+      "t0p_rf_g7": 0.13908323959875096,
+      "t1p_rf_e7": 0.15962401719069538,
+      "t1p_rf_g7": 0.1451433240185534,
+      "t0p_et_g7": 0.14879260268709665,
+      "t1p_et_e7": 0.18735681650490363,
+      "t1p_cat": 0.21999999999999997
+    },
+    "mode": "logit",
+    "thr_mr": 0.58,
+    "thr_p3b": 0.58
+  },
+  "note": "v12 v12_t1p_forest6_tid (logit)",
+  "metrics": {
+    "acc": 0.8422745978301535,
+    "logloss": 0.3701708994239435,
+    "brier": 0.11113420017556384
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "run_id": "20261217-170653_logreg",
+  "model": "logreg",
+  "plan": {
+    "n_splits": 10,
+    "n_repeats": 5,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {},
+  "note": "baseline v2, default params",
+  "metrics": {
+    "acc": 0.8424242424242424,
+    "acc_split_sd": 0.0031425364758698397,
+    "acc_se": 0.012920873329297216,
+    "logloss": 0.3729367806152107,
+    "brier": 0.11554428872575068,
+    "auc": 0.8990136239201525,
+    "pred_rate": 0.3654320987654321,
+    "seconds": 2.0048918000102276
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "run_id": "20261218-125622_v4_demo_spline_lr",
+  "model": "v4_demo_spline_lr",
+  "plan": {
+    "n_splits": 10,
+    "n_repeats": 5,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {},
+  "note": "modal v4 dual-stream",
+  "metrics": {
+    "acc": 0.8287317620650955,
+    "acc_split_sd": 0.003591470258136908,
+    "acc_se": 0.01365247417271064,
+    "logloss": 0.4146378155408009,
+    "brier": 0.12753870688704858,
+    "auc": 0.8683198585413139,
+    "pred_rate": 0.3441077441077441,
+    "seconds": 2.7129297869998936,
+    "acc_3x15": 0.8300785634118968,
+    "ll_3x15": 0.4193849980213548,
+    "brier_3x15": 0.12939521491888,
+    "group_acc": 0.8294051627384961,
+    "group_logloss": 0.4219950977841431,
+    "pred_pos_test": 155
+  }
+}

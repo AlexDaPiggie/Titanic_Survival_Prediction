@@ -1,0 +1,30 @@
+{
+  "run_id": "20261219-101758_v7_forest6_swarm",
+  "model": "v7_forest6_swarm",
+  "plan": {
+    "n_splits": 3,
+    "n_repeats": 15,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {
+    "weights": {
+      "t0_rf_g7": 0.1439062280422733,
+      "t1_rf_e7": 0.16874292436997668,
+      "t1_rf_g7": 0.151877404515193,
+      "t0_et_g7": 0.14650489044734832,
+      "t1_et_e7": 0.16896855262520877,
+      "t1_cat": 0.22
+    },
+    "mode": "logit",
+    "thr_mr": 0.58,
+    "thr_p3b": 0.58
+  },
+  "note": "v7 forest-anchored 6-model multi-view 5-algorithm swarm (logit)",
+  "metrics": {
+    "acc": 0.840029928918818,
+    "logloss": 0.3732263698878635,
+    "brier": 0.1124215408986325
+  }
+}

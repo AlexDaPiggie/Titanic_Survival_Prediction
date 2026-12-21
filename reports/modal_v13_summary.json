@@ -1,0 +1,37 @@
+{
+  "mode": "logit",
+  "thr_mr": 0.58,
+  "thr_p3b": 0.58,
+  "joint_obj": 0.2283196252783826,
+  "rep_cv3x15_acc": 0.8421249532360643,
+  "mean_oof_acc": 0.8484848484848485,
+  "ll": 0.3692604428468178,
+  "brier": 0.11102757993816496,
+  "models": [
+    "t0_rf_g7",
+    "t1_rf_e7",
+    "t1_rf_g7",
+    "t0_et_g7",
+    "t1_et_e7",
+    "t1_cat"
+  ],
+  "max_dist": 5,
+  "p_better_vs_v12_forest6_tid": 0.6875,
+  "pred_pos_test": 140,
+  "p1_men_test": 2,
+  "p3_fem_test": 48,
+  "p3_boy_test": 6,
+  "p12_fem_flips": 0,
+  "bad_kin_flip": false,
+  "bad_kin_hits": [],
+  "d_v12": 5,
+  "max_weight": 0.22,
+  "weights": {
+    "t0_rf_g7": 0.1439062280422733,
+    "t1_rf_e7": 0.16874292436997668,
+    "t1_rf_g7": 0.151877404515193,
+    "t0_et_g7": 0.14650489044734832,
+    "t1_et_e7": 0.16896855262520877,
+    "t1_cat": 0.22
+  }
+}

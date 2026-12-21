@@ -1,0 +1,41 @@
+{
+  "run_id": "20261218-114012_swarm_logit_rail",
+  "model": "swarm_logit_rail",
+  "plan": {
+    "n_splits": 10,
+    "n_repeats": 5,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {
+    "weights": {
+      "hgb_full": 0.12831958461959198,
+      "rf_bin": 0.12939473451188846,
+      "logreg_full": 0.10998195140245139,
+      "svc_full": 0.0863177643520581,
+      "lda_full": 0.07782671110680309,
+      "demo_rf_bin": 0.08861601972291956,
+      "demo_catboost": 0.09089619555849196,
+      "demo_lgbm": 0.08427831056069526,
+      "mlp_full": 0.041887789114632826,
+      "demo_spline_lr": 0.027264752303302563,
+      "demo_svc": 0.02281275950268622,
+      "wcg_kin_rule": 0.044598812991210345,
+      "knn_clean": 0.06780461425326811
+    },
+    "threshold": 0.5013513696450806
+  },
+  "note": "modal v3 swarm ensemble",
+  "metrics": {
+    "acc": 0.856341189674523,
+    "acc_split_sd": 0.0010038464545453556,
+    "acc_se": 0.012690629086454658,
+    "logloss": 0.35715897640349165,
+    "brier": 0.10814279740609391,
+    "auc": 0.9063368804524972,
+    "pred_rate": 0.3308641975308642,
+    "seconds": 25.15357135799991,
+    "pred_pos_test": 145
+  }
+}

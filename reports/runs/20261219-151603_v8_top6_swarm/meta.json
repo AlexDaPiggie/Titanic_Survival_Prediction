@@ -1,0 +1,30 @@
+{
+  "run_id": "20261219-151603_v8_top6_swarm",
+  "model": "v8_top6_swarm",
+  "plan": {
+    "n_splits": 3,
+    "n_repeats": 15,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {
+    "weights": {
+      "t1_rf_e7": 0.1579155384127453,
+      "t1_rf_g7": 0.1358648942360822,
+      "t1_et_e7": 0.15576505477376137,
+      "t1_et_g6": 0.1299507865347648,
+      "t1_cat": 0.22000000000000372,
+      "t1_lr": 0.2005037260426426
+    },
+    "mode": "logit",
+    "thr_mr": 0.58,
+    "thr_p3b": 0.58
+  },
+  "note": "v8 top-6 multi-framework 5-algorithm swarm (logit)",
+  "metrics": {
+    "acc": 0.8430228208005985,
+    "logloss": 0.369640161382872,
+    "brier": 0.11137667099057094
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "run_id": "20261218-125622_v4_demo_hgb",
+  "model": "v4_demo_hgb",
+  "plan": {
+    "n_splits": 10,
+    "n_repeats": 5,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {
+    "learning_rate": 0.039324227521473146,
+    "max_depth": 3,
+    "max_iter": 178,
+    "min_samples_leaf": 16,
+    "l2_regularization": 2.317286304606336
+  },
+  "note": "modal v4 dual-stream",
+  "metrics": {
+    "acc": 0.8408529741863076,
+    "acc_split_sd": 0.005784107172491662,
+    "acc_se": 0.013259194697126614,
+    "logloss": 0.3952816664075191,
+    "brier": 0.12073081210309723,
+    "auc": 0.8789558900286539,
+    "pred_rate": 0.3432098765432099,
+    "seconds": 9.320348968999951,
+    "acc_3x15": 0.830976430976431,
+    "ll_3x15": 0.4084786854228379,
+    "brier_3x15": 0.1252335772706272,
+    "group_acc": 0.8372615039281706,
+    "group_logloss": 0.40726228828371824,
+    "pred_pos_test": 157
+  }
+}

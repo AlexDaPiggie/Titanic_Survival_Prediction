@@ -1,0 +1,32 @@
+{
+  "run_id": "20261218-114008_demo_catboost",
+  "model": "demo_catboost",
+  "plan": {
+    "n_splits": 10,
+    "n_repeats": 5,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {
+    "iterations": 327,
+    "learning_rate": 0.04538424882975503,
+    "depth": 3,
+    "l2_leaf_reg": 1.6279654824669378,
+    "thread_count": 4
+  },
+  "note": "modal v3 multi-framework",
+  "metrics": {
+    "acc": 0.8336700336700336,
+    "acc_split_sd": 0.005651931902138772,
+    "acc_se": 0.013623744383685627,
+    "logloss": 0.38912445898100306,
+    "brier": 0.11976742488617555,
+    "auc": 0.8841540706654311,
+    "pred_rate": 0.3441077441077441,
+    "seconds": 10.402275738000071,
+    "group_acc": 0.8271604938271605,
+    "group_logloss": 0.41988001103991696,
+    "pred_pos_test": 155
+  }
+}

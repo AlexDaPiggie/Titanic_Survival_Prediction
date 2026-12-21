@@ -1,0 +1,35 @@
+{
+  "run_id": "20261218-125623_v4_rf_bin",
+  "model": "v4_rf_bin",
+  "plan": {
+    "n_splits": 10,
+    "n_repeats": 5,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {
+    "max_depth": 8,
+    "min_samples_leaf": 8,
+    "max_features": 0.47319286695714546,
+    "n_estimators": 300,
+    "n_jobs": 4
+  },
+  "note": "modal v4 dual-stream",
+  "metrics": {
+    "acc": 0.8471380471380471,
+    "acc_split_sd": 0.0036471552882765485,
+    "acc_se": 0.013001683859185983,
+    "logloss": 0.37560537258294574,
+    "brier": 0.11326488812070992,
+    "auc": 0.8936769671598548,
+    "pred_rate": 0.3221099887766554,
+    "seconds": 46.346978701000126,
+    "acc_3x15": 0.8436213991769548,
+    "ll_3x15": 0.3990204796765683,
+    "brier_3x15": 0.12089825167996002,
+    "group_acc": 0.8327721661054994,
+    "group_logloss": 0.42173250468466966,
+    "pred_pos_test": 146
+  }
+}

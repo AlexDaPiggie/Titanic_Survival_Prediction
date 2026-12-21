@@ -1,0 +1,35 @@
+{
+  "run_id": "20261218-125624_v4_catboost_full",
+  "model": "v4_catboost_full",
+  "plan": {
+    "n_splits": 10,
+    "n_repeats": 5,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {
+    "iterations": 216,
+    "learning_rate": 0.03887879635504956,
+    "depth": 5,
+    "l2_leaf_reg": 2.454307741814548,
+    "thread_count": 4
+  },
+  "note": "modal v4 dual-stream",
+  "metrics": {
+    "acc": 0.8502805836139169,
+    "acc_split_sd": 0.0037960795791891554,
+    "acc_se": 0.012155862570468943,
+    "logloss": 0.35611047115613526,
+    "brier": 0.10941010057525802,
+    "auc": 0.905846888015424,
+    "pred_rate": 0.33827160493827163,
+    "seconds": 56.90708173400003,
+    "acc_3x15": 0.8435465768799104,
+    "ll_3x15": 0.37764566059949334,
+    "brier_3x15": 0.11524434331987694,
+    "group_acc": 0.8271604938271605,
+    "group_logloss": 0.4172380787233779,
+    "pred_pos_test": 145
+  }
+}

@@ -1,0 +1,38 @@
+\documentclass[border=6pt]{standalone}
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}
+% (a) particle idea
+\begin{scope}
+  \draw[black!35, line width=0.4pt] (0,0) rectangle (6,4.2);
+  \begin{scope}\clip (0,0) rectangle (6,4.2);
+  \foreach \r in {0.35,0.75,1.2,1.7,2.25}
+    \draw[black!25, line width=0.4pt] (4.1,1.6) ellipse ({\r*1.35} and {\r});
+  \end{scope}
+  \node[star, star points=5, fill=black, inner sep=1.6pt] (best) at (4.1,1.6) {};
+  \node[lab, below=1.5mm of best, fill=white, inner sep=1pt] {best spot so far};
+  \foreach \x/\y/\a in {0.7/3.5/0.45,1.3/0.7/0.4,2.4/3.7/0.45,0.6/1.9/0.4,5.4/3.6/0.45,3.0/0.45/0.4}{
+    \fill (\x,\y) circle (1.6pt);
+    \draw[->, line width=0.55pt] (\x,\y) -- ($(\x,\y)!\a!(4.1,1.6)$);
+  }
+  \node[lab, anchor=north west] at (0.1,-0.55) {each dot is one guess of the weights;\\ arrows show where it moves next};
+  \node[font=\small, anchor=south west] at (0,4.3) {(a) One swarm search};
+  \node[lab, rotate=90] at (-0.3,2.1) {weight B};
+  \node[lab] at (3,-0.25) {weight A};
+\end{scope}
+% (b) five searches
+\begin{scope}[xshift=7.6cm, node distance=2.2mm]
+  \node[font=\small, anchor=south west] at (0,4.3) {(b) Five searches, one answer};
+  \node[box, minimum width=34mm, anchor=north west] (s1) at (0,4.05) {Particle Swarm (PSO)};
+  \node[box, minimum width=34mm, below=of s1] (s2) {Grey Wolf (GWO)};
+  \node[box, minimum width=34mm, below=of s2] (s3) {Whale (WOA)};
+  \node[box, minimum width=34mm, below=of s3] (s4) {Ant Colony (ACOR)};
+  \node[box, minimum width=34mm, below=of s4] (s5) {Differential Evolution};
+  \node[sbox, right=12mm of s3, minimum width=22mm] (avg) {Average\\the 5 answers};
+  \node[box, right=8mm of avg, minimum width=28mm] (proj) {Fix limits\\$0\le w_k\le0.22$, $\sum w_k=1$};
+  \foreach \i in {1,...,5} \draw[arr] (s\i.east) -- (avg.west);
+  \draw[arr] (avg) -- (proj);
+  \node[lab, below=3mm of proj, text width=34mm] {final weights $w_1,\dots,w_6$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

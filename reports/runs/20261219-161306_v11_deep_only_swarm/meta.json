@@ -1,0 +1,26 @@
+{
+  "run_id": "20261219-161306_v11_deep_only_swarm",
+  "model": "v11_deep_only_swarm",
+  "plan": {
+    "n_splits": 3,
+    "n_repeats": 15,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {
+    "weights": {
+      "t1_realmlp": 0.3339352185137254,
+      "t0_realmlp": 0.24447417424957613,
+      "t1_tabm": 0.24086393899769032,
+      "t0_tabm": 0.18072666823900813
+    },
+    "mode": "prob"
+  },
+  "note": "v11_deep_only_swarm (prob)",
+  "metrics": {
+    "acc": 0.8285821174710064,
+    "logloss": 0.374090425738842,
+    "brier": 0.11377652230341363
+  }
+}

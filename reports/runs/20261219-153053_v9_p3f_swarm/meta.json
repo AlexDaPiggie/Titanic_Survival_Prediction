@@ -1,0 +1,29 @@
+{
+  "run_id": "20261219-153053_v9_p3f_swarm",
+  "model": "v9_p3f_swarm",
+  "plan": {
+    "n_splits": 3,
+    "n_repeats": 15,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {
+    "weights": {
+      "p3f_xgb": 0.18834559610702375,
+      "p3f_rf": 0.300510596868072,
+      "p3f_et": 0.07104617072244554,
+      "p3f_cat": 0.19955392299333824,
+      "p3f_lgb": 0.24054371330912044
+    },
+    "alpha": 0.75,
+    "thr_male": 0.58,
+    "thr_p3b": 0.58
+  },
+  "note": "v9 WCG + Deotte 5-fw P3_Fem_noWCG multi-swarm (alpha=0.75)",
+  "metrics": {
+    "acc": 0.8439955106621774,
+    "logloss": 0.3726823658174133,
+    "brier": 0.11204523350097116
+  }
+}

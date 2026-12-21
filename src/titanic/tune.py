@@ -13,7 +13,7 @@ from sklearn.base import clone
 from sklearn.metrics import accuracy_score, log_loss
 
 from titanic.config import PARAMS_DIR, SEED
-from titanic.evaluate import make_cv
+from titanic.evaluate import TUNING_PLAN
 from titanic.models import build_model
 
 
@@ -64,7 +64,8 @@ def tune(name, X, y, n_trials=40, timeout=None, save=True):
     Args:
         name: registry name with a search space in `_space`.
         X, y: training data (base features).
-        n_trials: Optuna trials. Each trial = 10 fits (5 folds x 2 repeats).
+        n_trials: Optuna trials. Each trial = 20 fits (TUNING_PLAN, which uses
+            different splits from the evaluation plan to avoid selection bias).
         timeout: optional wall-clock cap in seconds.
         save: write reports/params/<name>.json.
 
@@ -72,7 +73,7 @@ def tune(name, X, y, n_trials=40, timeout=None, save=True):
         The finished optuna Study.
     """
     y = np.asarray(y)
-    splits = list(make_cv(n_splits=5, n_repeats=2).split(X, y))
+    splits = [(tr, va) for _, tr, va in TUNING_PLAN.splits(X, y)]
 
     def objective(trial):
         model = build_model(name, params=_space(name, trial))
@@ -91,7 +92,7 @@ def tune(name, X, y, n_trials=40, timeout=None, save=True):
     study = optuna.create_study(
         direction="minimize",
         sampler=optuna.samplers.TPESampler(seed=SEED),
-        pruner=optuna.pruners.MedianPruner(n_startup_trials=8, n_warmup_steps=4),
+        pruner=optuna.pruners.MedianPruner(n_startup_trials=8, n_warmup_steps=8),
         study_name=name,
     )
     study.optimize(objective, n_trials=n_trials, timeout=timeout)

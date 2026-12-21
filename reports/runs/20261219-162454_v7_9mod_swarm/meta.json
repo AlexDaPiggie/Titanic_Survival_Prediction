@@ -1,0 +1,33 @@
+{
+  "run_id": "20261219-162454_v7_9mod_swarm",
+  "model": "v7_9mod_swarm",
+  "plan": {
+    "n_splits": 3,
+    "n_repeats": 15,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {
+    "weights": {
+      "t0_rf_g7": 0.09556849140539353,
+      "t1_rf_e7": 0.10938829998162744,
+      "t1_rf_g7": 0.1036907225671251,
+      "t0_et_g7": 0.10339280849415969,
+      "t1_et_e7": 0.11676310694284957,
+      "t1_cat": 0.12,
+      "t1_lr": 0.1111965706088447,
+      "k_cat": 0.12,
+      "k_svc": 0.12
+    },
+    "mode": "logit",
+    "thr_mr": 0.58,
+    "thr_p3b": 0.58
+  },
+  "note": "v7 9-model 3-view 5-family 5-algorithm swarm (logit)",
+  "metrics": {
+    "acc": 0.8426487093153762,
+    "logloss": 0.37106954839871353,
+    "brier": 0.11177862894837763
+  }
+}

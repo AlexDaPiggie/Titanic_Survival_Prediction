@@ -1,0 +1,23 @@
+{
+  "run_id": "20261217-170810_hgb",
+  "model": "hgb",
+  "plan": {
+    "n_splits": 10,
+    "n_repeats": 5,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {},
+  "note": "baseline v2, default params",
+  "metrics": {
+    "acc": 0.8455667789001122,
+    "acc_split_sd": 0.0023110280900082948,
+    "acc_se": 0.012635524610967832,
+    "logloss": 0.37505102322141587,
+    "brier": 0.11471076282740571,
+    "auc": 0.891946015615846,
+    "pred_rate": 0.3627384960718294,
+    "seconds": 9.11309749999782
+  }
+}

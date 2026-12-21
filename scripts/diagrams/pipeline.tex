@@ -1,0 +1,13 @@
+\documentclass[border=6pt]{standalone}
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}[node distance=7mm]
+\node[box, minimum width=24mm] (a) {Raw data\\{\footnotesize 891 train, 418 test}};
+\node[box, right=of a, minimum width=24mm] (b) {Features\\{\footnotesize titles, groups, T0/T1}};
+\node[box, right=of b, minimum width=24mm] (c) {6 tree models\\{\footnotesize RF$\times$3, ET$\times$2, CatBoost}};
+\node[sbox, right=of c, minimum width=24mm] (d) {Blend\\{\footnotesize swarm weights $\le 0.22$}};
+\node[box, right=of d, minimum width=24mm] (e) {Group rules\\{\footnotesize family + TicketId}};
+\node[box, right=of e, minimum width=24mm] (f) {Cut-off\\{\footnotesize men, P3 boys: $p\ge0.58$}};
+\foreach \u/\v in {a/b,b/c,c/d,d/e,e/f} \draw[arr] (\u) -- (\v);
+\end{tikzpicture}
+\end{document}

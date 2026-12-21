@@ -1,0 +1,16 @@
+\documentclass[border=6pt]{standalone}
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}[node distance=6mm and 7mm]
+\node[box, minimum width=30mm] (a) {891 train rows};
+\node[box, right=of a, minimum width=30mm] (b) {Fixed splits\\{\footnotesize 10 folds $\times$ 5 repeats}};
+\node[box, right=of b, minimum width=30mm] (c) {Per fold: fit encoders\\{\footnotesize on fit rows only}};
+\node[box, below=of c, minimum width=30mm] (d) {Out-of-fold predictions\\{\footnotesize saved per run}};
+\node[sbox, left=of d, minimum width=30mm] (e) {Paired bootstrap\\{\footnotesize vs baseline, by travel group}};
+\node[box, left=14mm of e, minimum width=30mm] (f) {Keep + log\\{\footnotesize experiments.csv}};
+\node[box, below=of e, minimum width=30mm, dashed] (g) {Drop\\{\footnotesize prefer the simpler model}};
+\foreach \u/\v in {a/b,b/c,c/d,d/e} \draw[arr] (\u) -- (\v);
+\draw[arr] (e) -- node[lab, above] {CI $>0$} (f);
+\draw[arr] (e) -- node[lab, right] {otherwise} (g);
+\end{tikzpicture}
+\end{document}

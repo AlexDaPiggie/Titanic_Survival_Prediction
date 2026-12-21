@@ -1,0 +1,23 @@
+{
+  "run_id": "20261217-170735_rf",
+  "model": "rf",
+  "plan": {
+    "n_splits": 10,
+    "n_repeats": 5,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {},
+  "note": "baseline v2, default params",
+  "metrics": {
+    "acc": 0.848709315375982,
+    "acc_split_sd": 0.0010996586948521514,
+    "acc_se": 0.01288538686990761,
+    "logloss": 0.3775548728775649,
+    "brier": 0.11444104721489833,
+    "auc": 0.8916690633688046,
+    "pred_rate": 0.3483726150392817,
+    "seconds": 32.795213599994895
+  }
+}

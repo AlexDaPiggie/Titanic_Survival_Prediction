@@ -1,0 +1,23 @@
+{
+  "run_id": "20261217-170651_wcg_rule",
+  "model": "wcg_rule",
+  "plan": {
+    "n_splits": 10,
+    "n_repeats": 5,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {},
+  "note": "baseline v2, default params",
+  "metrics": {
+    "acc": 0.8428731762065095,
+    "acc_split_sd": 0.003011539363636108,
+    "acc_se": 0.013089213106482677,
+    "logloss": 0.4506034346556609,
+    "brier": 0.13570145903479236,
+    "auc": 0.8231446862450601,
+    "pred_rate": 0.3281705948372615,
+    "seconds": 0.7761900000041351
+  }
+}

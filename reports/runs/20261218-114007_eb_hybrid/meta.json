@@ -1,0 +1,26 @@
+{
+  "run_id": "20261218-114007_eb_hybrid",
+  "model": "eb_hybrid",
+  "plan": {
+    "n_splits": 10,
+    "n_repeats": 5,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {},
+  "note": "modal v3 multi-framework",
+  "metrics": {
+    "acc": 0.8453423120089788,
+    "acc_split_sd": 0.002499557514177369,
+    "acc_se": 0.012962550181195782,
+    "logloss": 0.36287101290937496,
+    "brier": 0.11150889319150545,
+    "auc": 0.9016553222765475,
+    "pred_rate": 0.3373737373737374,
+    "seconds": 216.70531747100006,
+    "group_acc": 0.8327721661054994,
+    "group_logloss": 0.414027225545063,
+    "pred_pos_test": 152
+  }
+}

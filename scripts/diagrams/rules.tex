@@ -1,0 +1,24 @@
+\documentclass[border=6pt]{standalone}
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}[x=120mm, y=10mm]
+\foreach \row/\cut/\name in {0/0.50/{most passengers}, -1.4/0.58/{adult men and\\3rd-class boys}}{
+  \fill[black!8] (0,\row) rectangle (\cut,\row+0.8);
+  \draw[line width=0.5pt] (0,\row) rectangle (1,\row+0.8);
+  \draw[line width=1.2pt] (\cut,\row-0.12) -- (\cut,\row+0.92);
+  \node[font=\footnotesize, right] at (\cut,\row+0.4) {};
+  \node[lab] at (\cut/2,\row+0.4) {predicted: died};
+  \node[lab] at ({(1+\cut)/2},\row+0.4) {predicted: survived};
+  \node[font=\small, anchor=east, align=right] at (-0.02,\row+0.4) {\name};
+}
+\node[font=\footnotesize, above] at (0.50,0.92) {cut-off $0.50$};
+\node[font=\footnotesize, below] at (0.58,-1.52) {cut-off $0.58$};
+\foreach \x/\t in {0.06/{group all died:\\ pushed to $p\le 0.06$}, 0.94/{group all lived:\\ pushed to $p\ge 0.94$}}{
+  \draw[dashed, line width=0.5pt] (\x,-2.0) -- (\x,1.6);
+  \node[lab, above] at (\x,1.6) {\t};
+}
+\draw[line width=0.5pt] (0,-2.0) -- (1,-2.0);
+\foreach \i in {0,...,10} \draw (\i/10,-2.0) -- (\i/10,-2.08) node[below, font=\scriptsize] {\pgfmathparse{\i/10}\pgfmathprintnumber[fixed,precision=1]{\pgfmathresult}};
+\node[font=\small] at (0.5,-2.75) {blended chance of survival $p$};
+\end{tikzpicture}
+\end{document}

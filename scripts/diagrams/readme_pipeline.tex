@@ -1,0 +1,15 @@
+\documentclass[border=6pt]{standalone}
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}[node distance=6mm and 7mm]
+\node[box, minimum width=30mm] (a) {Raw rows\\{\footnotesize 891 train + 418 test}};
+\node[box, right=of a, minimum width=30mm] (b) {Features\\{\footnotesize title, groups, fare per person}};
+\node[box, right=of b, minimum width=30mm] (c) {6 shallow tree models\\{\footnotesize RF$\times$3, ET$\times$2, CatBoost}};
+\node[sbox, below=of c, minimum width=30mm] (d) {Blend on log-odds\\{\footnotesize 5 swarm searches, $w\le0.22$}};
+\node[box, left=of d, minimum width=30mm] (e) {Group rails\\{\footnotesize WCG all died / all lived}};
+\node[box, left=of e, minimum width=30mm] (f) {Safe TicketId rail\\{\footnotesize ``lived'' only if $p\ge0.45$}};
+\node[box, below=of f, minimum width=30mm] (g) {Stricter cut-off\\{\footnotesize men, P3 boys: $p\ge0.58$}};
+\node[box, right=of g, minimum width=30mm, draw=none] (h) {\textbf{submission.csv}\\{\footnotesize LB 0.830}};
+\foreach \u/\v in {a/b,b/c,c/d,d/e,e/f,f/g,g/h} \draw[arr] (\u) -- (\v);
+\end{tikzpicture}
+\end{document}

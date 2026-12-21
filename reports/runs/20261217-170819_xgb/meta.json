@@ -1,0 +1,23 @@
+{
+  "run_id": "20261217-170819_xgb",
+  "model": "xgb",
+  "plan": {
+    "n_splits": 10,
+    "n_repeats": 5,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {},
+  "note": "baseline v2, default params",
+  "metrics": {
+    "acc": 0.8453423120089788,
+    "acc_split_sd": 0.00397756344481918,
+    "acc_se": 0.012738544108002589,
+    "logloss": 0.368390696983977,
+    "brier": 0.11294424922076549,
+    "auc": 0.8986940636351047,
+    "pred_rate": 0.35937149270482605,
+    "seconds": 5.307045900000958
+  }
+}

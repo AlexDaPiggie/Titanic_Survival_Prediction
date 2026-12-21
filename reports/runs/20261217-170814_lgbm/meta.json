@@ -1,0 +1,23 @@
+{
+  "run_id": "20261217-170814_lgbm",
+  "model": "lgbm",
+  "plan": {
+    "n_splits": 10,
+    "n_repeats": 5,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {},
+  "note": "baseline v2, default params",
+  "metrics": {
+    "acc": 0.8453423120089788,
+    "acc_split_sd": 0.0050890164079706625,
+    "acc_se": 0.01274799501530566,
+    "logloss": 0.37360079280988095,
+    "brier": 0.11460976181332096,
+    "auc": 0.8990988399961652,
+    "pred_rate": 0.3544332210998878,
+    "seconds": 3.049408199993195
+  }
+}

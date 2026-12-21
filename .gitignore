@@ -5,6 +5,7 @@ __pycache__/
 .ipynb_checkpoints/
 catboost_info/
 tmp
+.claude
 
 # Kaggle data: download with `titanic cv` (auto) or the Kaggle CLI
 data/raw/

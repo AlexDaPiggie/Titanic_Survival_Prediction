@@ -1,0 +1,36 @@
+{
+  "run_id": "20261218-125622_v4_demo_lgbm",
+  "model": "v4_demo_lgbm",
+  "plan": {
+    "n_splits": 10,
+    "n_repeats": 5,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {
+    "learning_rate": 0.0228919761888824,
+    "n_estimators": 332,
+    "num_leaves": 5,
+    "min_child_samples": 15,
+    "colsample_bytree": 0.6646579013144989,
+    "reg_lambda": 5.095886104243311
+  },
+  "note": "modal v4 dual-stream",
+  "metrics": {
+    "acc": 0.8307519640852974,
+    "acc_split_sd": 0.004040404040404022,
+    "acc_se": 0.01376629989984774,
+    "logloss": 0.4008800069259547,
+    "brier": 0.12274242675086111,
+    "auc": 0.8717551316055774,
+    "pred_rate": 0.3393939393939394,
+    "seconds": 4.968610847999912,
+    "acc_3x15": 0.8302282080059857,
+    "ll_3x15": 0.4084614426348508,
+    "brier_3x15": 0.12558218391325815,
+    "group_acc": 0.8226711560044894,
+    "group_logloss": 0.4103527567919596,
+    "pred_pos_test": 152
+  }
+}

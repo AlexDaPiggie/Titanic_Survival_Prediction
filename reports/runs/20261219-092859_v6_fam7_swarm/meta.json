@@ -1,0 +1,30 @@
+{
+  "run_id": "20261219-092859_v6_fam7_swarm",
+  "model": "v6_fam7_swarm",
+  "plan": {
+    "n_splits": 10,
+    "n_repeats": 5,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {
+    "weights": {
+      "fam_rf": 0.13949986566622397,
+      "fam_et": 0.19083803551436096,
+      "fam_cat": 0.2200000000000242,
+      "fam_hgb": 0.2200000000000242,
+      "fam_lgb": 0.08620690749401168,
+      "fam_xgb": 0.05473188812146255,
+      "fam_lin": 0.0887233032038924
+    },
+    "mode": "logit",
+    "threshold": 0.5
+  },
+  "note": "v6.2 7-family capped 15-model zero-leak multi-swarm (logit)",
+  "metrics": {
+    "acc": 0.8509539842873176,
+    "logloss": 0.36061691346524816,
+    "brier": 0.10983865636239686
+  }
+}

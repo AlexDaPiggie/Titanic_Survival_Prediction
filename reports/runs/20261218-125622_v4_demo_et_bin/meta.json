@@ -1,0 +1,35 @@
+{
+  "run_id": "20261218-125622_v4_demo_et_bin",
+  "model": "v4_demo_et_bin",
+  "plan": {
+    "n_splits": 10,
+    "n_repeats": 5,
+    "seed": 2026
+  },
+  "git": "35e5e62",
+  "dirty": true,
+  "params": {
+    "max_depth": 4,
+    "min_samples_leaf": 10,
+    "max_features": 0.6943977224069514,
+    "n_estimators": 300,
+    "n_jobs": 4
+  },
+  "note": "modal v4 dual-stream",
+  "metrics": {
+    "acc": 0.8314253647586982,
+    "acc_split_sd": 0.0027855608632975978,
+    "acc_se": 0.013687172316187605,
+    "logloss": 0.40568063348693084,
+    "brier": 0.12508848584652457,
+    "auc": 0.8639418826361592,
+    "pred_rate": 0.3351290684624018,
+    "seconds": 30.7390659780001,
+    "acc_3x15": 0.8267863823419378,
+    "ll_3x15": 0.41468938227424335,
+    "brier_3x15": 0.12803581330770455,
+    "group_acc": 0.8249158249158249,
+    "group_logloss": 0.40854001704746906,
+    "pred_pos_test": 161
+  }
+}

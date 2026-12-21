@@ -1,0 +1,20 @@
+\documentclass[border=6pt]{standalone}
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}[node distance=4mm and 14mm]
+\node[box, minimum width=34mm] (m1) {Random Forest, view T0};
+\node[box, minimum width=34mm, below=of m1] (m2) {Random Forest, view T1};
+\node[box, minimum width=34mm, below=of m2] (m3) {Random Forest, deeper};
+\node[box, minimum width=34mm, below=of m3] (m4) {ExtraTrees, view T0};
+\node[box, minimum width=34mm, below=of m4] (m5) {ExtraTrees, view T1};
+\node[box, minimum width=34mm, below=of m5] (m6) {CatBoost};
+\node[lab, above=3mm of m1] {6 models, each gives $p_k$};
+\node[sbox, right=30mm of $(m3)!0.5!(m4)$, minimum width=36mm, minimum height=30mm] (pool)
+  {Weighted average\\[2pt] $\displaystyle p=\sigma\Big(\sum_{k} w_k\,\mathrm{logit}\,p_k\Big)$};
+\foreach \i/\w/\dy in {1/w_1/10,2/w_2/6,3/w_3/2,4/w_4/-2,5/w_5/-6,6/w_6/-10}
+  \draw[arr] (m\i.east) -- node[lab, pos=0.18, above, sloped, inner sep=1.5pt] {$\w$} ($(pool.west)+(0,\dy pt*1.1)$);
+\node[box, right=12mm of pool, minimum width=26mm] (out) {One probability\\$p$ per passenger};
+\draw[arr] (pool) -- (out);
+\node[lab, below=3mm of pool] {$0\le w_k\le 0.22,\ \ \sum_k w_k=1$};
+\end{tikzpicture}
+\end{document}

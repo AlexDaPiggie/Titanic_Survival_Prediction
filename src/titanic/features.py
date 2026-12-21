@@ -6,6 +6,8 @@ to be correct). Anything that uses the target lives in `titanic.encoders` and is
 fit inside cross-validation folds.
 """
 
+import re
+
 import numpy as np
 import pandas as pd
 
@@ -21,15 +23,43 @@ TITLE_MAP = {
 }
 
 
-def parse_title(name):
+def parse_raw_title(name):
+    """'Braund, Mr. Owen Harris' -> 'Mr' (unmapped raw title)."""
+    return name.split(",", 1)[1].split(".", 1)[0].strip()
+
+
+def parse_title(name, sex=None):
     """'Braund, Mr. Owen Harris' -> 'Mr' (grouped by TITLE_MAP)."""
-    raw = name.split(",", 1)[1].split(".", 1)[0].strip()
+    raw = parse_raw_title(name)
+    if raw == "Dr" and sex == "female":
+        return "Mrs"
     return TITLE_MAP.get(raw, "Rare")
 
 
 def parse_surname(name):
     """'Braund, Mr. Owen Harris' -> 'Braund'."""
     return name.split(",", 1)[0].strip()
+
+
+def parse_ticket_prefix(ticket):
+    """Extract a coarse normalized ticket prefix bucket."""
+    s = str(ticket).strip()
+    if s.isdigit():
+        return "NONE"
+    head = re.sub(r"[^A-Za-z]", "", s.split()[0]).upper()
+    if not head:
+        return "NONE"
+    if head.startswith("PC"):
+        return "PC"
+    if head.startswith("CA"):
+        return "CA"
+    if head.startswith("SOTON"):
+        return "SOTON"
+    if head.startswith("STON"):
+        return "STON"
+    if head.startswith("A"):
+        return "A"
+    return "OTHER"
 
 
 def _fill_basics(df):
@@ -45,27 +75,74 @@ def _fill_basics(df):
 
 
 def _assign_groups(df):
-    """Group passengers who travelled together.
+    """Group passengers who travelled together via Union-Find.
 
-    Step 1 (family key): surname + Pclass + ticket without last char + port + fare.
-    This splits unrelated people who share a surname.
-    Step 2 (ticket merge): a passenger alone after step 1 who shares an exact
-    ticket with others joins their group (catches nannies, friends, in-laws).
+    Step 1: union all passengers sharing the exact Ticket string (catches
+    married sisters, mother + married daughter, nannies, friends).
+    Step 2: union passengers sharing surname + Pclass + Embarked with
+    consecutive numeric ticket tails (diff <= 15) and similar fare_pp
+    (diff <= 1.5). Catches cousins/relatives traveling with SibSp=0, Parch=0
+    without merging unrelated common surnames or overflowing full nuclear
+    families on separate tickets.
+    Step 3: for passengers with family_size > 1, union those sharing
+    surname + Pclass + Ticket[:-1] + Embarked with fare_pp diff <= 2.5.
     """
-    key = (
-        df["surname"] + "|" + df["Pclass"].astype(str) + "|" + df["Ticket"].str[:-1]
-        + "|" + df["Embarked"] + "|" + df["Fare"].round(2).astype(str)
+    n = len(df)
+    parent = list(range(n))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    def union(i, j):
+        ri, rj = find(i), find(j)
+        if ri != rj:
+            parent[ri] = rj
+
+    for _, idx in df.groupby("Ticket").groups.items():
+        pos = list(idx)
+        for k in pos[1:]:
+            union(pos[0], k)
+
+    t_num = df["Ticket"].str.extract(r"(\d+)$")[0].astype(float).to_numpy()
+    fpp = df["fare_pp"].to_numpy(float)
+    for _, idx in df.groupby(["surname", "Pclass", "Embarked"]).groups.items():
+        if len(idx) < 2:
+            continue
+        pos = list(idx)
+        for a in range(len(pos)):
+            ia = pos[a]
+            if not np.isfinite(t_num[ia]):
+                continue
+            for b in range(a + 1, len(pos)):
+                ib = pos[b]
+                if not np.isfinite(t_num[ib]):
+                    continue
+                if abs(t_num[ia] - t_num[ib]) <= 15 and abs(fpp[ia] - fpp[ib]) <= 1.5:
+                    union(ia, ib)
+
+    fam_mask = df["family_size"] > 1
+    fam_key = (
+        df["surname"] + "|" + df["Pclass"].astype(str) + "|"
+        + df["Ticket"].str[:-1] + "|" + df["Embarked"]
     )
-    group = key.copy()
-    alone = key.map(key.value_counts()) == 1
-    ticket_to_group = (
-        pd.DataFrame({"t": df["Ticket"], "g": key})[~alone]
-        .drop_duplicates("t").set_index("t")["g"]
-    )
-    adopt = alone & df["Ticket"].isin(ticket_to_group.index)
-    group[adopt] = df.loc[adopt, "Ticket"].map(ticket_to_group)
-    df["group_id"] = pd.factorize(group)[0]
+    for _, idx in df[fam_mask].groupby(fam_key[fam_mask]).groups.items():
+        if len(idx) < 2:
+            continue
+        pos = list(idx)
+        for a in range(len(pos)):
+            ia = pos[a]
+            for b in range(a + 1, len(pos)):
+                ib = pos[b]
+                if abs(fpp[ia] - fpp[ib]) <= 2.5:
+                    union(ia, ib)
+
+    roots = pd.Series([find(i) for i in range(n)], index=df.index)
+    df["group_id"] = pd.factorize(roots)[0]
     df["group_size"] = df["group_id"].map(df["group_id"].value_counts())
+    df["ticket_id"] = pd.factorize(df["Ticket"])[0]
     return df
 
 
@@ -81,7 +158,9 @@ def add_base_features(full):
     """
     df = _fill_basics(full.copy())
 
-    df["title"] = df["Name"].map(parse_title)
+    raw_title = df["Name"].map(parse_raw_title)
+    df["title"] = [parse_title(n, s) for n, s in zip(df["Name"], df["Sex"])]
+    df["is_married"] = (raw_title == "Mrs").astype(int)
     df["surname"] = df["Name"].map(parse_surname)
     df["is_female"] = (df["Sex"] == "female").astype(int)
     df["is_boy"] = (df["title"] == "Master").astype(int)
@@ -95,12 +174,26 @@ def add_base_features(full):
     df["fare_pp"] = df["Fare"] / df["ticket_size"]
     df["log_fare_pp"] = np.log1p(df["fare_pp"])
     df["ticket_has_prefix"] = df["Ticket"].str.contains(r"[A-Za-z]").astype(int)
+    df["ticket_prefix"] = df["Ticket"].map(parse_ticket_prefix)
 
     df["cabin_known"] = df["Cabin"].notna().astype(int)
+    df["cabin_count"] = df["Cabin"].fillna("").map(lambda s: len(s.split()) if s else 0)
     df["deck"] = df["Cabin"].str[0].fillna("U").replace({"T": "A"})
+    df["pclass_sex"] = df["Pclass"].astype(str) + "_" + df["Sex"].str[0]
 
     df["age_missing"] = df["Age"].isna().astype(int)
     df = _assign_groups(df)
+
+    df["max_group_size"] = np.maximum(df["family_size"], df["group_size"])
+    df["family_bin"] = np.select(
+        [
+            df["max_group_size"] == 1,
+            df["max_group_size"] <= 4,
+            df["max_group_size"] <= 6,
+        ],
+        [0, 1, 2],
+        default=3,
+    ).astype(int)
     return df
 
 

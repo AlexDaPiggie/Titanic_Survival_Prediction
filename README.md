@@ -3,6 +3,8 @@
 A write-up of my [Kaggle Titanic](https://www.kaggle.com/competitions/titanic) solution, and
 of the many ideas that did not work.
 
+**Click to see the full Kaggle notebook(https://www.kaggle.com/competitions/titanic)**
+
 ## Result
 
 **0.83014 public LB (347 of 418 passengers right), rank 376 of 10,398 teams (top 3.6%)**,

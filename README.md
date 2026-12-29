@@ -3,7 +3,7 @@
 A write-up of my [Kaggle Titanic](https://www.kaggle.com/competitions/titanic) solution, and
 of the many ideas that did not work.
 
-**Click to see the full Kaggle notebook(https://www.kaggle.com/competitions/titanic)**
+**[Click to see the full Kaggle notebook](https://www.kaggle.com/competitions/titanic)**
 
 ## Result
 
